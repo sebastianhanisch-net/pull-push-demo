@@ -78,6 +78,17 @@ st.html(kopf_css(dunkles_design()))
 with st.container(key="kopf"):
     st.title("🏭 Pull gegen Push: Wohin geht der Bestand?")
 st.markdown(T.EINLEITUNG)
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pull-gegen-push-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+In einer erfundenen Fertigungslinie durchlaufen Aufträge mehrere Stationen nacheinander. Eine Regel gibt sie nach Plan frei, ganz gleich, wie voll die Linie ist (Push). Eine andere hält höchstens eine feste Zahl von Aufträgen gleichzeitig in der Linie (CONWIP). Ob die zweite Regel Bestand spart, hängt daran, womit man sie vergleicht und was man zählt: nur die Aufträge in der Linie oder auch die, die davor warten. Gegen eine Freigabe in festen Abständen spielt außerdem die Zahl der Stationen eine Rolle, und warum, ist nicht untersucht. Alle Daten sind erfunden, Kosten werden nicht bewertet.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/pull-gegen-push-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
 P.load_permalink_settings()
@@ -493,6 +504,28 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     st.markdown(T.GRENZEN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pull-gegen-push-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Bearbeitungszeiten je Auftrag und Station, die Zeitpunkte, ab denen ein Auftrag vorliegt, und die Freigaberegel. Gesucht sind die Abgangszeiten und daraus Bestand und Durchsatz.
+
+| Symbol | Bedeutung |
+|---|---|
+| $m$, $i$ | Zahl der Stationen, Nummer einer Station |
+| $j$, $k$ | Nummer eines Auftrags in der Reihenfolge der Freigabe |
+| $S_{j,i}$ | Bearbeitungszeit von Auftrag $j$ an Station $i$ |
+| $A_j$, $R_j$ | ab wann Auftrag $j$ vorliegt, wann er in die Linie freigegeben wird |
+| $D_{j,i}$ | wann Auftrag $j$ die Station $i$ verlässt (ohne Kanban) |
+| $V_{j,i}$ | dasselbe bei Kanban, einschließlich Blockieren |
+| $N$, $K_i$ | Deckel von CONWIP, Kanban-Karten an Station $i$ |
+| $t_0$, $t_1$ | Anfang und Ende des Messfensters |
+| $\mathrm{WIP}$, $\mathrm{TH}$ | mittlerer Bestand in der Linie, Durchsatz |
+| $r$, $\rho_i$ | Rate der Freigabe, Auslastung von Station $i$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/pull-gegen-push-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.LESEHILFE)
     st.markdown("**Linie** (FIFO, eine Maschine je Station):")
     st.latex(T.FORMEL_REKURSION)
