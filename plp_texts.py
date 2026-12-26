@@ -24,7 +24,7 @@ REGELN = """
 | Kanban | Station 1 hat immer Arbeit; ist die Folgestation voll, bleibt der fertige Auftrag liegen und blockiert | höchstens Kᵢ Aufträge an Station i | Kanban-Karten |
 
 **CONWIP** (constant work in process) ist eine Pull-Regel mit **einem** Deckel für die ganze Linie. **Kanban** gibt jeder Station einen eigenen
-Deckel (ihre Karten). Der Begriff CONWIP stammt von Spearman, Woodruff und Hopp (1990).
+Deckel (ihre Karten).
 """
 
 SIMULATION = """
@@ -105,13 +105,14 @@ FORMEL_PUSH = r"\mathrm{WIP}_{\text{Push}} = \sum_{i=1}^{m} \frac{\rho_i}{1 - \r
 FORMEL_VERH = r"\frac{\mathrm{WIP}_{\text{CONWIP}}}{\mathrm{WIP}_{\text{Push}}} = \frac{N}{\,m\,\mathrm{TH}/(1-\mathrm{TH})\,} = \frac{m-1}{m}"
 
 VORAUSSETZUNGEN_TH = """
-TH(N) gilt für die **gesättigte** CONWIP-Linie mit **ausgeglichenen, exponentiellen** Stationen (mittlere Dauer 1). Das ist ein bekanntes
-Ergebnis geschlossener Warteschlangennetze (Gordon und Newell; Mean Value Analysis nach Reiser und Lavenberg).
+TH(N) gilt für die **gesättigte** CONWIP-Linie mit **ausgeglichenen, exponentiellen** Stationen (mittlere Dauer 1). Dafür liefert die Theorie
+geschlossener Warteschlangennetze diesen Durchsatz (Lazowska u. a. 1984, *Quantitative System Performance*, Kapitel 6, Übung 6, über den
+Ankunftssatz; das Kapitel nennt für die Produktform Gordon und Newell 1967 und für die exakte Mean Value Analysis Reiser und Lavenberg 1980).
 """
 
 VORAUSSETZUNGEN_VERH = """
 Das Verhältnis (m − 1)/m folgt aus den zwei Formeln darüber, wenn Push mit **Poisson-Abständen** und derselben Rate r = TH freigibt
-(offenes Jackson-Netz), im Dauerzustand. Es hängt dann nicht vom Deckel ab. Gegen eine getaktete Freigabe gilt es nicht.
+(offenes Jackson-Netz; Zukerman, arXiv:1307.2968, Abschnitt 20.1), im Dauerzustand. Es hängt dann nicht vom Deckel ab. Gegen eine getaktete Freigabe gilt es nicht.
 """
 
 PFADARGUMENT = """

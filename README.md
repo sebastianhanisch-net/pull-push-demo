@@ -187,8 +187,10 @@ Thema der Nachbar-Demo [Puffer zur Entkopplung](https://github.com/sebastianhani
 * Störungen nur an Station 3, vorgerechnet nur für vier Stationen; zeitabhängige Ausfälle (auch im Leerlauf) nicht modelliert.
 * „Wohin geht die Wartezeit?“ und „Falsche Kapazität“ nur für ausgeglichene Linien ohne Störung; die genannten Größen nur für vier Stationen.
 * Kanban nur vier Stationen, exponentiell, gesättigt; nachfragegetriebenes Kanban nicht gerechnet.
-* Kein Literaturwert zum Vergleich: keine Quelle dieser Demo wurde im Wortlaut gelesen. Die exakten Formeln sind bekannte Lehrbuchergebnisse und
-  hier gegen eigene Rechenwege geprüft.
+* Kein Zahlenwert aus der Literatur zum Vergleich. Gelesen sind Lazowska u. a. (1984), *Quantitative System Performance*, Kapitel 6
+  (Ankunftssatz, Mean Value Analysis; von den Autoren frei bereitgestellt), und Zukerman, arXiv:1307.2968, Abschnitt 20.1 (Jacksons Satz).
+  Gordon und Newell (1967), Reiser und Lavenberg (1980) und Buzen (1973) sind nur nach Lazowska u. a. genannt. Die exakten Formeln sind hier
+  gegen eigene Rechenwege geprüft.
 * Die rechenintensivste Einstellung (m = 8, cv² = 4) braucht beim ersten Rechnen mit neuem Zufalls-Seed einige Sekunden.
 
 ## Bewusst nicht umgesetzt
